@@ -119,16 +119,16 @@ WHOOP data but has no tool that could change it. `openWorldHint` rides alongside
 to say that what a tool returns comes from WHOOP over the network rather than from
 this process.
 
-| Scope | Tools |
-| --- | --- |
-| `read:profile` | `get_profile` — the logged-in user's basic profile |
-| `read:body_measurement` | `get_body_measurements` — height, weight, max heart rate |
-| `read:cycles` | `list_cycles` — physiological cycles, newest first, one page at a time<br>`get_cycle` — one physiological cycle by its id |
-| `read:sleep` | `list_sleeps` — sleeps and naps, newest first, one page at a time<br>`get_sleep` — one sleep or nap by its id<br>`get_cycle_sleep` — the sleep that started one cycle, by the cycle's id<br>`get_sleep_summary` — the last N nights digested (default 7, max 30), naps counted apart |
-| `read:recovery` | `list_recoveries` — recoveries, newest first, one page at a time<br>`get_cycle_recovery` — the recovery scored for one cycle, by the cycle's id |
-| `read:workout` | `list_workouts` — workouts, newest first, one page at a time<br>`get_workout` — one workout by its id |
-| `read:cycles` + `read:recovery` + `read:sleep` | `get_recovery_summary` — the last N days digested (default 7, max 30), one row per cycle-day |
-| `read:cycles` + `read:recovery` + `read:sleep` | `get_today_snapshot` — how you are today: the cycle running now with its strain so far, its recovery, and the sleep that started it |
+| Scope                                          | Tools                                                                                                                                                                                                                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `read:profile`                                 | `get_profile` — the logged-in user's basic profile                                                                                                                                                                                                                                   |
+| `read:body_measurement`                        | `get_body_measurements` — height, weight, max heart rate                                                                                                                                                                                                                             |
+| `read:cycles`                                  | `list_cycles` — physiological cycles, newest first, one page at a time<br>`get_cycle` — one physiological cycle by its id                                                                                                                                                            |
+| `read:sleep`                                   | `list_sleeps` — sleeps and naps, newest first, one page at a time<br>`get_sleep` — one sleep or nap by its id<br>`get_cycle_sleep` — the sleep that started one cycle, by the cycle's id<br>`get_sleep_summary` — the last N nights digested (default 7, max 30), naps counted apart |
+| `read:recovery`                                | `list_recoveries` — recoveries, newest first, one page at a time<br>`get_cycle_recovery` — the recovery scored for one cycle, by the cycle's id                                                                                                                                      |
+| `read:workout`                                 | `list_workouts` — workouts, newest first, one page at a time<br>`get_workout` — one workout by its id                                                                                                                                                                                |
+| `read:cycles` + `read:recovery` + `read:sleep` | `get_recovery_summary` — the last N days digested (default 7, max 30), one row per cycle-day                                                                                                                                                                                         |
+| `read:cycles` + `read:recovery` + `read:sleep` | `get_today_snapshot` — how you are today: the cycle running now with its strain so far, its recovery, and the sleep that started it                                                                                                                                                  |
 
 Every read scope WHOOP defines now carries a tool here; anything that lands later
 is gated on its own grant the same way. A tool reading more than one WHOOP surface
@@ -159,17 +159,17 @@ there is no page after this one. The relay is the whole story of pagination here
 the token is passed through in both directions, and nothing walks the chain on
 your behalf.
 
-| Tool | Arguments | Reads |
-| --- | --- | --- |
-| `list_cycles` | `start`, `end`, `limit`, `nextToken` | Physiological cycles |
-| `get_cycle` | `cycleId` | One physiological cycle by its id |
-| `list_sleeps` | `start`, `end`, `limit`, `nextToken` | Sleeps, with naps among them marked `nap: true` |
-| `get_sleep` | `sleepId` | One sleep or nap by its id (a v2 UUID) |
-| `get_cycle_sleep` | `cycleId` | The sleep that started one cycle |
-| `list_recoveries` | `start`, `end`, `limit`, `nextToken` | Recoveries, each keyed by the cycle it scores |
-| `get_cycle_recovery` | `cycleId` | The recovery scored for one cycle |
-| `list_workouts` | `start`, `end`, `limit`, `nextToken` | Workouts, each naming the sport WHOOP recognised |
-| `get_workout` | `workoutId` | One workout by its id (a v2 UUID) |
+| Tool                 | Arguments                            | Reads                                            |
+| -------------------- | ------------------------------------ | ------------------------------------------------ |
+| `list_cycles`        | `start`, `end`, `limit`, `nextToken` | Physiological cycles                             |
+| `get_cycle`          | `cycleId`                            | One physiological cycle by its id                |
+| `list_sleeps`        | `start`, `end`, `limit`, `nextToken` | Sleeps, with naps among them marked `nap: true`  |
+| `get_sleep`          | `sleepId`                            | One sleep or nap by its id (a v2 UUID)           |
+| `get_cycle_sleep`    | `cycleId`                            | The sleep that started one cycle                 |
+| `list_recoveries`    | `start`, `end`, `limit`, `nextToken` | Recoveries, each keyed by the cycle it scores    |
+| `get_cycle_recovery` | `cycleId`                            | The recovery scored for one cycle                |
+| `list_workouts`      | `start`, `end`, `limit`, `nextToken` | Workouts, each naming the sport WHOOP recognised |
+| `get_workout`        | `workoutId`                          | One workout by its id (a v2 UUID)                |
 
 #### Summary tools
 
@@ -192,11 +192,11 @@ Earlier releases named a day by the evening its cycle began, so most rows now
 carry the date after the one the same call answered with then. Nothing about the
 numbers changed — only the date naming them moved forward one day.
 
-| Tool | Arguments | Answers |
-| --- | --- | --- |
-| `get_sleep_summary` | `days` (1–30, default 7) | "How have I been sleeping?" — the last N nights digested: how many WHOOP holds and has scored, the mean, low and high of sleep performance, time in bed and efficiency, the sleep stages beneath them, and one row per night. Naps are counted apart and never averaged into the nightly figures |
-| `get_recovery_summary` | `days` (1–30, default 7) | "How has my recovery been?" — the last N cycle-days digested: how many WHOOP holds and has scored, the mean, low and high of recovery score, heart rate variability and resting heart rate, and one row per day |
-| `get_today_snapshot` | none | "How am I today?" — the cycle running now with the strain accumulated in it so far, the recovery scored for it, and the sleep that started it. A recovery WHOOP has not scored yet, or a sleep it has no record of, is reported as a state of the day rather than as an error |
+| Tool                   | Arguments                | Answers                                                                                                                                                                                                                                                                                          |
+| ---------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `get_sleep_summary`    | `days` (1–30, default 7) | "How have I been sleeping?" — the last N nights digested: how many WHOOP holds and has scored, the mean, low and high of sleep performance, time in bed and efficiency, the sleep stages beneath them, and one row per night. Naps are counted apart and never averaged into the nightly figures |
+| `get_recovery_summary` | `days` (1–30, default 7) | "How has my recovery been?" — the last N cycle-days digested: how many WHOOP holds and has scored, the mean, low and high of recovery score, heart rate variability and resting heart rate, and one row per day                                                                                  |
+| `get_today_snapshot`   | none                     | "How am I today?" — the cycle running now with the strain accumulated in it so far, the recovery scored for it, and the sleep that started it. A recovery WHOOP has not scored yet, or a sleep it has no record of, is reported as a state of the day rather than as an error                    |
 
 ### Resources
 
@@ -206,15 +206,15 @@ resource is selected by the user. Each resource answers with the same JSON as it
 tool counterpart, and none takes arguments: the span it covers is encoded in its
 URI.
 
-| Resource | Answers | Scopes |
-| --- | --- | --- |
-| `whoop://today` | "How am I today?" — the cycle running now with the strain accumulated in it so far, the recovery scored for it, and the sleep that started it | `read:cycles` + `read:recovery` + `read:sleep` |
-| `whoop://profile` | "Who is this server logged in as?" — the account's name, email address and WHOOP user id | `read:profile` |
-| `whoop://body-measurements` | "What body are these numbers scored against?" — height, weight, max heart rate | `read:body_measurement` |
-| `whoop://recovery/last-week` | "How has my recovery been?" — the last seven cycle-days of recovery digested, one row per day | `read:cycles` + `read:recovery` + `read:sleep` |
-| `whoop://sleep/last-week` | "How have I been sleeping?" — the last seven nights digested, naps counted apart, one row per night | `read:sleep` |
+| Resource                     | Answers                                                                                                                                       | Scopes                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `whoop://today`              | "How am I today?" — the cycle running now with the strain accumulated in it so far, the recovery scored for it, and the sleep that started it | `read:cycles` + `read:recovery` + `read:sleep` |
+| `whoop://profile`            | "Who is this server logged in as?" — the account's name, email address and WHOOP user id                                                      | `read:profile`                                 |
+| `whoop://body-measurements`  | "What body are these numbers scored against?" — height, weight, max heart rate                                                                | `read:body_measurement`                        |
+| `whoop://recovery/last-week` | "How has my recovery been?" — the last seven cycle-days of recovery digested, one row per day                                                 | `read:cycles` + `read:recovery` + `read:sleep` |
+| `whoop://sleep/last-week`    | "How have I been sleeping?" — the last seven nights digested, naps counted apart, one row per night                                           | `read:sleep`                                   |
 
-One resource *template* stands beside the fixed set: `whoop://day/{date}`, the
+One resource _template_ stands beside the fixed set: `whoop://day/{date}`, the
 family of day snapshots — the same answer `whoop://today` gives, for any day
 this login has lived, addressed by its date. Fill the variable in to reach one
 member: `whoop://day/2026-08-26`. The date is the wake day — the morning you
