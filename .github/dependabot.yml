@@ -8,7 +8,7 @@ updates:
     cooldown:
       default-days: 7
     commit-message:
-      prefix: "build"  # No include: "scope" — the commit convention forbids scopes.
+      prefix: "build" # No include: "scope" — the commit convention forbids scopes.
     ignore:
       # The type surface has to track the oldest runtime `engines.node` claims,
       # which is the exact Node the PR workflow builds against. A newer major

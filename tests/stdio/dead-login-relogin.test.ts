@@ -81,8 +81,7 @@ type WhoopRequest = {
  * the login is dead, or with a status a retry could get past.
  */
 type RefusedRefresh =
-	| { readonly deadLogin: string }
-	| { readonly retryableStatus: number };
+	{ readonly deadLogin: string } | { readonly retryableStatus: number };
 
 type FakeWhoop = {
 	/** What `WHOOP_API_BASE_URL` is pointed at. */
